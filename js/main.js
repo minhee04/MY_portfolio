@@ -325,12 +325,15 @@ const renderProjects = () => {
             </p>
         `;
     } else {
+        // filter: 현재 선택한 프로그래밍 언어에 맞는 프로젝트 선택
         const filteredRepos = filter === 'all'
             ? repos
             : repos.filter((repo) =>
                 (repo.language ?? '기타') === filter
             );
-
+            
+        // map: 선택된 저장소 데이터를 HTML 카드로 변환
+        // join: 카드들을 하나의 문자열로 결합하여 DOM에 렌더링
         projectList.innerHTML =
             filteredRepos.length === 0
                 ? '<p class="status">표시할 프로젝트가 없습니다.</p>'
@@ -355,7 +358,8 @@ const fetchProjects = async () => {
         }
 
         const data = await response.json();
-
+        
+        // filter: fork가 아닌 저장소만 가져오기
         const repos = data.filter((repo) => !repo.fork);
 
         setProjectState({
